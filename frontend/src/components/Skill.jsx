@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { skills } from "../data";
 import '../styles/skillStyles.css';
 import { FaJs, FaReact, FaNodeJs,FaBootstrap , FaDatabase, FaPython, FaAws, FaDocker, FaGithub, FaHtml5, FaCss3, FaCogs, FaProjectDiagram, FaExchangeAlt, FaKey,  FaGit,  FaUsers, FaComments, FaBrain, FaClock} from "react-icons/fa";
 import { SiMongodb, SiExpress, SiNextdotjs, SiRedux, SiSocketdotio, SiTypescript, SiMysql , SiTailwindcss, SiRender, SiCyberdefenders ,  SiJenkins, SiApachespark, SiPostman  } from "react-icons/si";
@@ -8,16 +8,6 @@ import { GiPuzzle } from "react-icons/gi";
 
 
 export default function Skills() {
-    const [skills , setSkills] = useState([]);
-
-
-    useEffect(() => {
-        // fetch("http://localhost:5000/api/skills")
-     fetch("https://portfolio-backend-wjnf.onrender.com/api/skills")
-        .then((res) => res.json())
-        .then((data) => setSkills(data))
-        .catch((eror) => console.error("Error fetching:", eror));
-    }, []);
 
 
     const iconMap ={

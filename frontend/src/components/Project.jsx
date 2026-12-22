@@ -1,16 +1,7 @@
-import { useEffect, useState } from "react";
+import { projects } from "../data";
 import "../styles/projectStyles.css";
 
 export default function Projects() {
-  const [projects, setProjects] = useState([]);
-
-  useEffect(() => {
-    // fetch("http://localhost:5000/api/project")
-    fetch("https://portfolio-backend-wjnf.onrender.com/api/project")
-      .then((res) => res.json())
-      .then((data) => setProjects(data))
-      .catch((err) => console.error("Error fetching projects:", err));
-  }, []);
 
   return (
     <section id="projects" className="projects-section">

@@ -1,4 +1,4 @@
-import {useState, useEffect} from "react";
+import { services } from "../data";
 import "../styles/serviceStyle.css";
 
 // FontAwesome icons
@@ -15,16 +15,6 @@ import {
 
 
 export default function Services() {
-    const [services, setServices] = useState([]);
-
-    useEffect(() => {
-        // fetch("http://localhost:5000/api/services")
-      fetch("https://portfolio-backend-wjnf.onrender.com/api/services")
-            .then((res) => res.json())
-            .then((data) => { console.log("Services fetched:", data);
-            setServices(data) })
-            .catch((err) => console.error("Fetch error:", err));
-    }, []);
 
     // Map icons string -> actual icon component
   const iconMap = {

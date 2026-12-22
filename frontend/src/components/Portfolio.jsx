@@ -1,19 +1,9 @@
-import { useState, useEffect } from "react";
+import { hero } from "../data";
 import "../styles/portfolioStyles.css";
 import { FaEnvelope, FaPhone, FaLinkedin, FaGithub, FaFilePdf, FaLaptopCode, FaUser, FaBriefcase, FaTools, FaAddressBook, FaWhatsapp, FaCode, } from "react-icons/fa";
 
 export default function Portfolio() {
-  const [data, setData] = useState(null);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    // fetch("http://localhost:5000/api/hero")
-    fetch("https://portfolio-backend-wjnf.onrender.com/api/hero")
-      .then((res) => res.json())
-      .then((data) => setData(data))
-      .catch((err) => console.error("Fetch error:", err))
-      .finally(() => setLoading(false));
-  }, []);
+  const data = hero;
 
   const scrollToSection = (e, sectionId) => {
     e.preventDefault();
@@ -22,8 +12,6 @@ export default function Portfolio() {
       section.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   };
-
-  if (loading) return <div className="loading">Loading...</div>;
 
   return (
     <section className="portfolio">

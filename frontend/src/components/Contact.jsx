@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { contacts } from "../data";
 import "../styles/contactStyles.css";
 import { FaGithub, FaLinkedin, FaEnvelope, FaPhone } from "react-icons/fa";
 
@@ -10,15 +10,6 @@ const iconMap = {
 };
 
 export default function Contact() {
-  const [contacts, setContacts] = useState([]);
-
-  useEffect(() => {
-    // fetch("http://localhost:5000/api/contact")
-    fetch("https://portfolio-backend-wjnf.onrender.com/api/contact")
-      .then((res) => res.json())
-      .then((data) => setContacts(data))
-      .catch((err) => console.error("Error fetching contacts:", err));
-  }, []);
 
   return (
     <section id="contact" className="contact-section">
